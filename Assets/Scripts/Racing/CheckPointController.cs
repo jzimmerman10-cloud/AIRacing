@@ -1,5 +1,6 @@
 using UnityEngine;
 using System.Collections.Generic;
+using System.Linq;
 
 public class CheckPointController : MonoBehaviour
 {
@@ -14,11 +15,12 @@ public class CheckPointController : MonoBehaviour
 
     private int nextCheckpointIndex = 1;
 
+    //private and public get so vars can be read but not edited
     private int completedLaps;
 
     private HexCell currentGoal;
 
-    public int completedLaps
+    public int CompletedLaps
     {
         get
         {
@@ -30,13 +32,13 @@ public class CheckPointController : MonoBehaviour
     {
         get
         {
-            return CurrentGoal;
+            return currentGoal;
         }
     }
 
     public bool TryCalculatePath(
         HexCell currentCell,
-        AStarPathFinder pathfinder,
+        AStarPathfinder pathfinder,
         out List<HexNode> path)
     {
         path = new List<HexNode>();
@@ -104,5 +106,40 @@ public class CheckPointController : MonoBehaviour
         return false;
     }
 
-    
+    /*
+    once a racer reaches a checkpoint 
+    the checkpoint is now the next checkpoint
+    */
+
+    public bool TryAdvanceCheckPoint(HexCell currentCell)
+    {
+        if(currentCell == null || checkpoints.Count != 4)
+        {
+            return false;
+        }
+
+        RaceCheckPoint checkpoint = checkpoints[nextCheckpointIndex];
+
+        if(checkpoint == null ||
+            !checkpoint.CheckpointCells.Contains(currentCell))
+        {
+            return false;
+        }
+
+        //reaching checkpoint 0 starts and finishes a lap
+        if(nextCheckpointIndex == 0)
+        {
+            completedLaps++;
+            Debug.Log($"{name} completed lap {completedLaps}!");
+        }
+
+        nextCheckpointIndex++;
+        if(nextCheckpointIndex >= checkpoints.Count)
+        {
+            nextCheckpointIndex = 0;
+        }
+
+        currentGoal = null;
+        return true;
+    }
 }
