@@ -81,11 +81,6 @@ public class HexNavigationGrid
             {
                 continue;
             }
-
-            if (AreRoadsConnected(node.Cell, neighbourCell, direction))
-            {
-                connectedNeighbours.Add(neighbourCell.Node);
-            }
         }
 
         return connectedNeighbours;
