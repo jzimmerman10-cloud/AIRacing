@@ -62,8 +62,6 @@ public class RacerAgent : MonoBehaviour
         pathfinder = new AStarPathfinder(navigationGrid);
 
         transform.position = currentCell.transform.position + Vector3.up * 0.5f;
-
-        RequestPath();
     }
 
     private void Update()
@@ -140,7 +138,8 @@ public class RacerAgent : MonoBehaviour
 
             if(checkpointController.TryAdvanceCheckPoint(currentCell))
             {
-                RequestPath();
+                currentPath.Clear();
+                currentPathIndex = 0;
                 return;
             }
 
@@ -156,9 +155,49 @@ public class RacerAgent : MonoBehaviour
         currentPath.Clear();
         currentPathIndex = 0;
 
-        if(checkpointController.TryAdvanceCheckPoint(currentCell))
+        checkpointController.TryAdvanceCheckPoint(currentCell);
+    }
+
+    public bool IsPathBlocked()
+    {
+        if(currentPath == null || currentPath.Count == 0)
         {
-            RequestPath();
+            return false;
         }
+
+        for(int i = currentPathIndex; i < currentPath.Count; i++)
+        {
+            HexNode node = currentPath[i];
+
+            if(node == null || !node.IsWalkable)
+            {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    public bool ReturnToCurrentCell()
+    {
+        if(currentCell == null)
+        {
+            return false;
+        }
+
+        Vector3 targetPosition =
+            currentCell.transform.position + Vector3.up * 0.5f;
+
+        transform.position = Vector3.MoveTowards(
+            transform.position,
+            targetPosition,
+            2f * Time.deltaTime);
+
+        if(Vector3.Distance(transform.position, targetPosition) <= 0.01f)
+        {
+            return true;
+        }
+
+        return false;
     }
 }

@@ -14,6 +14,9 @@ public class HexCell : MonoBehaviour
     [SerializeField]
     private bool isProtected;
 
+    [SerializeField]
+    private bool isBlocked;
+
     #endregion
 
     #region Private Variables
@@ -47,6 +50,14 @@ public class HexCell : MonoBehaviour
     public bool IsProtected
     {
         get { return isProtected; }
+    }
+
+    public bool IsBlocked
+    {
+        get
+        {
+            return isBlocked;
+        }
     }
 
     public HexNode Node
@@ -131,6 +142,11 @@ public class HexCell : MonoBehaviour
         {
             roadTile.RestorePathColour();
         }
+    }
+
+    public void SetBlocked(bool blocked)
+    {
+        isBlocked = blocked;
     }
 
     #endregion

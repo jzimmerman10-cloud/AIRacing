@@ -15,7 +15,6 @@ public class CheckPointController : MonoBehaviour
 
     private int nextCheckpointIndex = 1;
 
-    //private and public get so vars can be read but not edited
     private int completedLaps;
 
     private HexCell currentGoal;

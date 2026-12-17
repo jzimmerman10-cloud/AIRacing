@@ -85,7 +85,7 @@ public class HexNode
     /// </summary>
     public bool IsWalkable
     {
-        get { return cell.RoadTile != null; }
+        get { return cell.RoadTile != null && !cell.IsBlocked; }
     }
 
     #endregion
