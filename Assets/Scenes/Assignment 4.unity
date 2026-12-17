@@ -17385,6 +17385,7 @@ Transform:
   - {fileID: 1242637548}
   - {fileID: 256279195}
   - {fileID: 1903702552}
+  - {fileID: 1910288520}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &324873582
@@ -26303,6 +26304,41 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HexCell
   isProtected: 0
+--- !u!1 &491993653
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 491993654}
+  m_Layer: 0
+  m_Name: RaceCheckPoints
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &491993654
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 491993653}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 13.68854, y: 0.5, z: 13.51567}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 1229049204}
+  - {fileID: 1304941677}
+  - {fileID: 1809417184}
+  - {fileID: 1433254158}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &493410307
 GameObject:
   m_ObjectHideFlags: 0
@@ -56884,7 +56920,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1077928770}
   m_Layer: 0
-  m_Name: Sports
+  m_Name: Human
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -61790,8 +61826,9 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1185227932}
+  - component: {fileID: 1185227933}
   m_Layer: 0
-  m_Name: Muscle2
+  m_Name: Defensive
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -61817,6 +61854,22 @@ Transform:
   - {fileID: 1802812089858305260}
   m_Father: {fileID: 1822276982}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1185227933
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1185227931}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 368e9730f77e7014ca18a38308cf3beb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RacerAgent
+  raceTrack: {fileID: 3857593435873893678}
+  startingCell: {fileID: 711797957}
+  checkpointController: {fileID: 1910288521}
+  movementSpeed: 3
 --- !u!1 &1185489492
 GameObject:
   m_ObjectHideFlags: 0
@@ -64167,6 +64220,56 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 8577816316465992244, guid: 36e3d6b79500a534d922adff23788dd6, type: 3}
   m_PrefabInstance: {fileID: 1228280836}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &1229049203
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1229049204}
+  - component: {fileID: 1229049205}
+  m_Layer: 0
+  m_Name: CheckPoint1
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1229049204
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1229049203}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 491993654}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1229049205
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1229049203}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 28f04a4f4e9d5ea4fa6593e24f079cf9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RaceCheckPoint
+  checkpointCells:
+  - {fileID: 2016238444}
+  - {fileID: 842457750}
+  - {fileID: 999340680}
+  - {fileID: 2119590705}
+  - {fileID: 1877338244}
 --- !u!1001 &1230652622
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -67529,8 +67632,9 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1275887803}
+  - component: {fileID: 1275887804}
   m_Layer: 0
-  m_Name: Muscle
+  m_Name: Aggresive
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -67556,6 +67660,22 @@ Transform:
   - {fileID: 5327876643241744756}
   m_Father: {fileID: 1822276982}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1275887804
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1275887802}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 368e9730f77e7014ca18a38308cf3beb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RacerAgent
+  raceTrack: {fileID: 3857593435873893678}
+  startingCell: {fileID: 1117717183}
+  checkpointController: {fileID: 1910288521}
+  movementSpeed: 3
 --- !u!1001 &1276466874
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -68870,6 +68990,54 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HexCell
   isProtected: 0
+--- !u!1 &1304941676
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1304941677}
+  - component: {fileID: 1304941678}
+  m_Layer: 0
+  m_Name: CheckPoint2
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1304941677
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1304941676}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 491993654}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1304941678
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1304941676}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 28f04a4f4e9d5ea4fa6593e24f079cf9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RaceCheckPoint
+  checkpointCells:
+  - {fileID: 1934317606}
+  - {fileID: 2084085806}
+  - {fileID: 642468963}
 --- !u!1 &1304984677
 GameObject:
   m_ObjectHideFlags: 0
@@ -76420,6 +76588,54 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 8577816316465992244, guid: 36e3d6b79500a534d922adff23788dd6, type: 3}
   m_PrefabInstance: {fileID: 1431112299}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &1433254157
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1433254158}
+  - component: {fileID: 1433254159}
+  m_Layer: 0
+  m_Name: CheckPoint4
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1433254158
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1433254157}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 491993654}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1433254159
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1433254157}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 28f04a4f4e9d5ea4fa6593e24f079cf9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RaceCheckPoint
+  checkpointCells:
+  - {fileID: 1865259886}
+  - {fileID: 932949147}
+  - {fileID: 130668025}
 --- !u!1001 &1433523437
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -83775,8 +83991,9 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1586982144}
+  - component: {fileID: 1586982145}
   m_Layer: 0
-  m_Name: Roadster
+  m_Name: Efficiant
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -83802,6 +84019,22 @@ Transform:
   - {fileID: 8980860041031928176}
   m_Father: {fileID: 1822276982}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1586982145
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1586982143}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 368e9730f77e7014ca18a38308cf3beb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RacerAgent
+  raceTrack: {fileID: 3857593435873893678}
+  startingCell: {fileID: 1340601995}
+  checkpointController: {fileID: 1910288521}
+  movementSpeed: 3
 --- !u!1 &1588025996
 GameObject:
   m_ObjectHideFlags: 0
@@ -96185,6 +96418,56 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HexCell
   isProtected: 0
+--- !u!1 &1809417183
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1809417184}
+  - component: {fileID: 1809417185}
+  m_Layer: 0
+  m_Name: CheckPoint3
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1809417184
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1809417183}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 491993654}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1809417185
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1809417183}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 28f04a4f4e9d5ea4fa6593e24f079cf9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RaceCheckPoint
+  checkpointCells:
+  - {fileID: 37782340}
+  - {fileID: 1454926}
+  - {fileID: 539180668}
+  - {fileID: 409135610}
+  - {fileID: 711797957}
 --- !u!1 &1812625717
 GameObject:
   m_ObjectHideFlags: 0
@@ -101331,6 +101614,55 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HexCell
   isProtected: 0
+--- !u!1 &1910288519
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1910288520}
+  - component: {fileID: 1910288521}
+  m_Layer: 0
+  m_Name: CheckPointController
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1910288520
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1910288519}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 324741300}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1910288521
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1910288519}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7bbbdeabd2cc0d64db481884f95dd6e6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CheckPointController
+  checkpoints:
+  - {fileID: 1229049205}
+  - {fileID: 1304941678}
+  - {fileID: 1809417185}
+  - {fileID: 1433254159}
 --- !u!1001 &1910617968
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -128516,3 +128848,4 @@ SceneRoots:
   - {fileID: 324741300}
   - {fileID: 1822276982}
   - {fileID: 7012470659704863076}
+  - {fileID: 491993654}
