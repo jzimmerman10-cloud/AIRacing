@@ -62,6 +62,13 @@ public class RacerAgent : MonoBehaviour
         pathfinder = new AStarPathfinder(navigationGrid);
 
         transform.position = currentCell.transform.position + Vector3.up * 0.5f;
+
+        RequestPath();
+    }
+
+    private void Update()
+    {
+        FollowPath();
     }
 
     //request A* path to the next checkpoint
@@ -92,5 +99,66 @@ public class RacerAgent : MonoBehaviour
         currentPathIndex = 1;
 
         return true;
+    }
+
+    public void FollowPath()
+    {
+        if(currentPath == null || currentPath.Count == 0)
+        {
+            return;
+        }
+
+        if(currentPathIndex >= currentPath.Count)
+        {
+            FinishPath();
+            return;
+        }
+
+        HexNode nextNode = currentPath[currentPathIndex];
+
+        if(nextNode == null || nextNode.Cell == null)
+        {
+            currentPath.Clear();
+            currentPathIndex = 0;
+            return;
+        }
+
+        Vector3 targetPosition =
+            nextNode.Cell.transform.position + Vector3.up * 0.5f;
+
+        float movementStep = Mathf.Max(0f, movementSpeed) * Time.deltaTime;
+
+        transform.position = Vector3.MoveTowards(
+            transform.position,
+            targetPosition,
+            movementStep);
+
+        if(Vector3.Distance(transform.position, targetPosition) <= 0.01f)
+        {
+            currentCell = nextNode.Cell;
+            currentPathIndex++;
+
+            if(checkpointController.TryAdvanceCheckPoint(currentCell))
+            {
+                RequestPath();
+                return;
+            }
+
+            if(currentPathIndex >= currentPath.Count)
+            {
+                FinishPath();
+            }
+        }
+    }
+
+    private void FinishPath()
+    {
+        currentPath.Clear();
+        currentPathIndex = 0;
+
+        if(checkpointController.TryAdvanceCheckPoint(currentCell))
+        {
+            RequestPath();
+        }
     }
 }
